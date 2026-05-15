@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Message</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#000814;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    width:360px;
+    background:#111827;
+    padding:20px;
+    border-radius:25px;
+    border:4px solid #374151;
+    box-shadow:0 0 30px rgba(0,0,0,0.8);
+}
+
+.timer{
+    text-align:center;
+    color:#ef4444;
+    font-size:42px;
+    font-weight:bold;
+    margin-bottom:15px;
+    text-shadow:0 0 10px red;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0.5;
+    }
+}
+
+.screen{
+    background:#2563eb;
+    border:4px solid #1d4ed8;
+    height:100px;
+    border-radius:15px;
+    padding:15px;
+    color:white;
+    margin-bottom:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.screen h2{
+    font-size:24px;
+}
+
+.screen p{
+    margin-top:8px;
+    font-size:18px;
+    letter-spacing:3px;
+}
+
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+button{
+    height:70px;
+    border:none;
+    border-radius:15px;
+    font-size:28px;
+    font-weight:bold;
+    cursor:pointer;
+    background:#e5e7eb;
+    box-shadow:0 4px #9ca3af;
+    transition:0.1s;
+}
+
+button:active{
+    transform:translateY(4px);
+    box-shadow:0 0 #9ca3af;
+}
+
+.enter{
+    background:#22c55e;
+    color:white;
+}
+
+.clear{
+    background:#ef4444;
+    color:white;
+}
+
+.letter{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.letter-box{
+    width:100%;
+    max-width:340px;
+    max-height:90vh;
+    overflow:auto;
+    background:white;
+    border-radius:25px;
+    padding:20px;
+    color:#111827;
+    animation:fade 1s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.letter-box h1{
+    text-align:center;
+    margin-bottom:15px;
+    font-size:30px;
+}
+
+.letter-box p{
+    line-height:1.7;
+    margin-bottom:12px;
+    font-size:15px;
+}
+
+.signature{
+    margin-top:20px;
+    text-align:right;
+    font-weight:bold;
+    font-size:18px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container" id="bombBox">
+
+    <div class="timer" id="timer">
+        04:00
+    </div>
+
+    <div class="screen" id="screen">
+        <h2>MASUKKAN PIN</h2>
+        <p id="display">_________</p>
+    </div>
+
+    <div class="keypad">
+
+        <button onclick="addNum('1')">1</button>
+        <button onclick="addNum('2')">2</button>
+        <button onclick="addNum('3')">3</button>
+
+        <button onclick="addNum('4')">4</button>
+        <button onclick="addNum('5')">5</button>
+        <button onclick="addNum('6')">6</button>
+
+        <button onclick="addNum('7')">7</button>
+        <button onclick="addNum('8')">8</button>
+        <button onclick="addNum('9')">9</button>
+
+        <button class="clear" onclick="clearPin()">C</button>
+        <button onclick="addNum('0')">0</button>
+        <button class="enter" onclick="checkPin()">OK</button>
+
+    </div>
+
+</div>
+
+<div class="letter" id="letter">
+
+    <div class="letter-box">
+
+        <h1>Untuk Kakek ❤️</h1>
+
+        <p>
+            Kek... kalau suatu hari nanti kakek baca surat ini,
+            aku cuma mau bilang terima kasih karena sudah jadi
+            bagian paling hangat dalam hidup aku.
+        </p>
+
+        <p>
+            Aku masih ingat semua cerita, nasihat, dan perhatian kecil
+            dari kakek yang mungkin terlihat sederhana,
+            tapi buat aku itu sangat berarti.
+        </p>
+
+        <p>
+            Kadang aku takut waktu berjalan terlalu cepat.
+            Takut suatu saat nanti cuma bisa mengingat suara
+            dan senyum kakek lewat kenangan.
+        </p>
+
+        <p>
+            Maaf kalau aku belum jadi cucu terbaik.
+            Maaf kalau masih sering membuat kakek kecewa.
+            Tapi percayalah, aku sayang banget sama kakek.
+        </p>
+
+        <p>
+            Semoga kakek selalu sehat,
+            panjang umur,
+            dan bahagia terus ya kek.
+            Aku pengen masih banyak waktu bareng kakek.
+        </p>
+
+        <div class="signature">
+            Dari cucumu ❤️
+        </div>
+
+    </div>
+
+</div>
+
+<audio id="sadSong" loop>
+<source src="<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Message</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#000814;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    width:360px;
+    background:#111827;
+    padding:20px;
+    border-radius:25px;
+    border:4px solid #374151;
+    box-shadow:0 0 30px rgba(0,0,0,0.8);
+}
+
+.timer{
+    text-align:center;
+    color:#ef4444;
+    font-size:42px;
+    font-weight:bold;
+    margin-bottom:15px;
+    text-shadow:0 0 10px red;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0.5;
+    }
+}
+
+.screen{
+    background:#2563eb;
+    border:4px solid #1d4ed8;
+    height:100px;
+    border-radius:15px;
+    padding:15px;
+    color:white;
+    margin-bottom:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.screen h2{
+    font-size:24px;
+}
+
+.screen p{
+    margin-top:8px;
+    font-size:18px;
+    letter-spacing:3px;
+}
+
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+button{
+    height:70px;
+    border:none;
+    border-radius:15px;
+    font-size:28px;
+    font-weight:bold;
+    cursor:pointer;
+    background:#e5e7eb;
+    box-shadow:0 4px #9ca3af;
+    transition:0.1s;
+}
+
+button:active{
+    transform:translateY(4px);
+    box-shadow:0 0 #9ca3af;
+}
+
+.enter{
+    background:#22c55e;
+    color:white;
+}
+
+.clear{
+    background:#ef4444;
+    color:white;
+}
+
+.letter{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.letter-box{
+    width:100%;
+    max-width:340px;
+    max-height:90vh;
+    overflow:auto;
+    background:white;
+    border-radius:25px;
+    padding:20px;
+    color:#111827;
+    animation:fade 1s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.letter-box h1{
+    text-align:center;
+    margin-bottom:15px;
+    font-size:30px;
+}
+
+.letter-box p{
+    line-height:1.7;
+    margin-bottom:12px;
+    font-size:15px;
+}
+
+.signature{
+    margin-top:20px;
+    text-align:right;
+    font-weight:bold;
+    font-size:18px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container" id="bombBox">
+
+    <div class="timer" id="timer">
+        04:00
+    </div>
+
+    <div class="screen" id="screen">
+        <h2>MASUKKAN PIN</h2>
+        <p id="display">_________</p>
+    </div>
+
+    <div class="keypad">
+
+        <button onclick="addNum('1')">1</button>
+        <button onclick="addNum('2')">2</button>
+        <button onclick="addNum('3')">3</button>
+
+        <button onclick="addNum('4')">4</button>
+        <button onclick="addNum('5')">5</button>
+        <button onclick="addNum('6')">6</button>
+
+        <button onclick="addNum('7')">7</button>
+        <button onclick="addNum('8')">8</button>
+        <button onclick="addNum('9')">9</button>
+
+        <button class="clear" onclick="clearPin()">C</button>
+        <button onclick="addNum('0')">0</button>
+        <button class="enter" onclick="checkPin()">OK</button>
+
+    </div>
+
+</div>
+
+<div class="letter" id="letter">
+
+    <div class="letter-box">
+
+        <h1>Untuk Kakek ❤️</h1>
+
+        <p>
+            Kek... kalau suatu hari nanti kakek baca surat ini,
+            aku cuma mau bilang terima kasih karena sudah jadi
+            bagian paling hangat dalam hidup aku.
+        </p>
+
+        <p>
+            Aku masih ingat semua cerita, nasihat, dan perhatian kecil
+            dari kakek yang mungkin terlihat sederhana,
+            tapi buat aku itu sangat berarti.
+        </p>
+
+        <p>
+            Kadang aku takut waktu berjalan terlalu cepat.
+            Takut suatu saat nanti cuma bisa mengingat suara
+            dan senyum kakek lewat kenangan.
+        </p>
+
+        <p>
+            Maaf kalau aku belum jadi cucu terbaik.
+            Maaf kalau masih sering membuat kakek kecewa.
+            Tapi percayalah, aku sayang banget sama kakek.
+        </p>
+
+        <p>
+            Semoga kakek selalu sehat,
+            panjang umur,
+            dan bahagia terus ya kek.
+            Aku pengen masih banyak waktu bareng kakek.
+        </p>
+
+        <div class="signature">
+            Dari cucumu ❤️
+        </div>
+
+    </div>
+
+</div>
+
+<audio id="sadSong" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8f4f6f0.mp3?filename=sad-piano-ambient-110624.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// =====================
+// GANTI PIN DISINI
+// =====================
+
+const correctPin = "2312013";
+
+// =====================
+// GANTI TIMER DISINI
+// 60 = 1 menit
+// =====================
+
+let time = 240;
+
+let input = "";
+
+const display = document.getElementById("display");
+const screen = document.getElementById("screen");
+const timerText = document.getElementById("timer");
+const letter = document.getElementById("letter");
+const sadSong = document.getElementById("sadSong");
+
+function updateDisplay(){
+
+    display.innerText = input.padEnd(9,"_");
+}
+
+function addNum(num){
+
+    if(input.length < 9){
+
+        input += num;
+
+        updateDisplay();
+
+        beep(700,100);
+    }
+}
+
+function clearPin(){
+
+    input = "";
+
+    updateDisplay();
+
+    beep(300,120);
+}
+
+function checkPin(){
+
+    if(input === correctPin){
+
+        screen.innerHTML = `
+            <h2>PIN BENAR</h2>
+            <p>MEMBUKA SURAT...</p>
+        `;
+
+        setTimeout(showLetter,2000);
+
+    }else{
+
+        screen.innerHTML = `
+            <h2>PIN SALAH!</h2>
+            <p>COBA LAGI</p>
+        `;
+
+        beep(200,500);
+
+        setTimeout(()=>{
+
+            screen.innerHTML = `
+                <h2>MASUKKAN PIN</h2>
+                <p id="display">_________</p>
+            `;
+
+        },1500);
+    }
+
+    input = "";
+
+    updateDisplay();
+}
+
+const countdown = setInterval(()=>{
+
+    let minutes = Math.floor(time/60);
+
+    let seconds = time%60;
+
+    timerText.innerText =
+    `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+
+    beep(900,80);
+
+    if(time <= 0){
+
+        clearInterval(countdown);
+
+        screen.innerHTML = `
+            <h2>WAKTU HABIS</h2>
+            <p>MEMBUKA SURAT...</p>
+        `;
+
+        setTimeout(showLetter,2000);
+    }
+
+    time--;
+
+},1000);
+
+function showLetter(){
+
+    document.getElementById("bombBox").style.display = "none";
+
+    letter.style.display = "flex";
+
+    sadSong.volume = 1;
+
+    sadSong.play();
+
+    document.body.onclick = () => {
+
+        sadSong.play();
+
+    };
+}
+
+function beep(freq,duration){
+
+    const audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+
+    const oscillator = audioCtx.createOscillator();
+
+    const gainNode = audioCtx.createGain();
+
+    oscillator.connect(gainNode);
+
+    gainNode.connect(audioCtx.destination);
+
+    oscillator.frequency.value = freq;
+
+    oscillator.type = "square";
+
+    oscillator.start();
+
+    gainNode.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioCtx.currentTime + duration / 1000
+    );
+
+    setTimeout(()=>{
+
+        oscillator.stop();
+
+    },duration);
+}
+
+updateDisplay();
+
+</script>
+
+</body>
+</html>" type="audio/mpeg">
+</audio>
+
+<script>
+
+// =====================
+// GANTI PIN DISINI
+// =====================
+
+const correctPin = "2312013";
+
+// =====================
+// GANTI TIMER DISINI
+// 60 = 1 menit
+// =====================
+
+let time = 240;
+
+let input = "";
+
+const display = document.getElementById("display");
+const screen = document.getElementById("screen");
+const timerText = document.getElementById("timer");
+const letter = document.getElementById("letter");
+const sadSong = document.getElementById("sadSong");
+
+function updateDisplay(){
+
+    display.innerText = input.padEnd(9,"_");
+}
+
+function addNum(num){
+
+    if(input.length < 9){
+
+        input += num;
+
+        updateDisplay();
+
+        beep(700,100);
+    }
+}
+
+function clearPin(){
+
+    input = "";
+
+    updateDisplay();
+
+    beep(300,120);
+}
+
+function checkPin(){
+
+    if(input === correctPin){
+
+        screen.innerHTML = `
+            <h2>PIN BENAR</h2>
+            <p>MEMBUKA SURAT...</p>
+        `;
+
+        setTimeout(showLetter,2000);
+
+    }else{
+
+        screen.innerHTML = `
+            <h2>PIN SALAH!</h2>
+            <p>COBA LAGI</p>
+        `;
+
+        beep(200,500);
+
+        setTimeout(()=>{
+
+            screen.innerHTML = `
+                <h2>MASUKKAN PIN</h2>
+                <p id="display">_________</p>
+            `;
+
+        },1500);
+    }
+
+    input = "";
+
+    updateDisplay();
+}
+
+const countdown = setInterval(()=>{
+
+    let minutes = Math.floor(time/60);
+
+    let seconds = time%60;
+
+    timerText.innerText =
+    `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+
+    beep(900,80);
+
+    if(time <= 0){
+
+        clearInterval(countdown);
+
+        screen.innerHTML = `
+            <h2>WAKTU HABIS</h2>
+            <p>MEMBUKA SURAT...</p>
+        `;
+
+        setTimeout(showLetter,2000);
+    }
+
+    time--;
+
+},1000);
+
+function showLetter(){
+
+    document.getElementById("bombBox").style.display = "none";
+
+    letter.style.display = "flex";
+
+    sadSong.volume = 1;
+
+    sadSong.play();
+
+    document.body.onclick = () => {
+
+        sadSong.play();
+
+    };
+}
+
+function beep(freq,duration){
+
+    const audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+
+    const oscillator = audioCtx.createOscillator();
+
+    const gainNode = audioCtx.createGain();
+
+    oscillator.connect(gainNode);
+
+    gainNode.connect(audioCtx.destination);
+
+    oscillator.frequency.value = freq;
+
+    oscillator.type = "square";
+
+    oscillator.start();
+
+    gainNode.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioCtx.currentTime + duration / 1000
+    );
+
+    setTimeout(()=>{
+
+        oscillator.stop();
+
+    },duration);
+}
+
+updateDisplay();
+
+</script>
+
+</body>
+</html>
